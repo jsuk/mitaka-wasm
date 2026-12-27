@@ -18,8 +18,8 @@
         // web worker
         PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf('/')) + '/');
       }
-      var PACKAGE_NAME = '/home/jsuk/git/mitaka-clone/build/mitaka_optional-e17b8d6.data';
-      var REMOTE_PACKAGE_BASE = 'mitaka_optional-e17b8d6.data';
+      var PACKAGE_NAME = '/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-eb124c8-dirty.data';
+      var REMOTE_PACKAGE_BASE = 'mitaka_optional-eb124c8-dirty.data';
       var REMOTE_PACKAGE_NAME = Module['locateFile'] ? Module['locateFile'](REMOTE_PACKAGE_BASE, '') : REMOTE_PACKAGE_BASE;
       var REMOTE_PACKAGE_SIZE = metadata['remote_package_size'];
 
@@ -89,11 +89,6 @@
       }
 Module['FS_createPath']("/", "data", true, true);
 
-    for (var file of metadata['files']) {
-      var name = file['filename']
-      Module['addRunDependency'](`fp ${name}`);
-    }
-
       async function processPackageData(arrayBuffer) {
         assert(arrayBuffer, 'Loading data file failed.');
         assert(arrayBuffer.constructor.name === ArrayBuffer.name, 'bad input to processPackageData ' + arrayBuffer.constructor.name);
@@ -105,11 +100,10 @@ Module['FS_createPath']("/", "data", true, true);
             var data = byteArray.subarray(file['start'], file['end']);
             // canOwn this data in the filesystem, it is a slice into the heap that will never change
         Module['FS_createDataFile'](name, null, data, true, true, true);
-        Module['removeRunDependency'](`fp ${name}`);
           }
-          Module['removeRunDependency']('datafile_/home/jsuk/git/mitaka-clone/build/mitaka_optional-e17b8d6.data');
+          Module['removeRunDependency']('datafile_/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-eb124c8-dirty.data');
       }
-      Module['addRunDependency']('datafile_/home/jsuk/git/mitaka-clone/build/mitaka_optional-e17b8d6.data');
+      Module['addRunDependency']('datafile_/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-eb124c8-dirty.data');
 
       if (!Module['preloadResults']) Module['preloadResults'] = {};
 
@@ -117,10 +111,11 @@ Module['FS_createPath']("/", "data", true, true);
       if (!fetched) {
         fetched = await fetchPromise;
       }
-      processPackageData(fetched);
+      await processPackageData(fetched);
 
     }
-    if (Module['calledRun']) {
+    // Detect whether the module JS file has already been loaded.
+    if (Module['FS_createPath']) {
       runWithFS(Module);
     } else {
       if (!Module['preRun']) Module['preRun'] = [];
