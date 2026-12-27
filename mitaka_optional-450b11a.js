@@ -18,8 +18,8 @@
         // web worker
         PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf('/')) + '/');
       }
-      var PACKAGE_NAME = '/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-eb124c8-dirty.data';
-      var REMOTE_PACKAGE_BASE = 'mitaka_optional-eb124c8-dirty.data';
+      var PACKAGE_NAME = '/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-450b11a.data';
+      var REMOTE_PACKAGE_BASE = 'mitaka_optional-450b11a.data';
       var REMOTE_PACKAGE_NAME = Module['locateFile'] ? Module['locateFile'](REMOTE_PACKAGE_BASE, '') : REMOTE_PACKAGE_BASE;
       var REMOTE_PACKAGE_SIZE = metadata['remote_package_size'];
 
@@ -101,9 +101,9 @@ Module['FS_createPath']("/", "data", true, true);
             // canOwn this data in the filesystem, it is a slice into the heap that will never change
         Module['FS_createDataFile'](name, null, data, true, true, true);
           }
-          Module['removeRunDependency']('datafile_/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-eb124c8-dirty.data');
+          Module['removeRunDependency']('datafile_/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-450b11a.data');
       }
-      Module['addRunDependency']('datafile_/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-eb124c8-dirty.data');
+      Module['addRunDependency']('datafile_/home/jsuk/Documents/git/mitaka_clone/build/mitaka_optional-450b11a.data');
 
       if (!Module['preloadResults']) Module['preloadResults'] = {};
 
